@@ -110,3 +110,23 @@
 @keyframes serviceBannerIn{to{opacity:1;transform:translateY(0)}}
 @media(max-width:650px){.service-promo-banner{border-radius:11px;margin-bottom:17px}.service-promo-banner img{aspect-ratio:4/3;object-fit:cover}}
 @media(prefers-reduced-motion:reduce){.service-promo-banner{opacity:1;transform:none;animation:none}.service-promo-banner img{transition:none}}
+
+
+/* Premium service cards: photo first, number badge, title, description and CTA */
+.services .service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+.services .service{position:relative;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;isolation:isolate;min-height:0;padding:0;background:#fff;border:1px solid #e5eaf0;border-radius:15px;box-shadow:0 8px 24px rgba(7,24,47,.10);opacity:1;transform:none;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.services .service:hover{transform:translateY(-5px);box-shadow:0 15px 32px rgba(7,24,47,.16);border-color:#ff8b2c}
+.services .service:after,.services .service:before{display:none}
+.services .service-media{position:relative;inset:auto;z-index:0;width:100%;height:auto;aspect-ratio:16/10;overflow:hidden;background:#e9edf2}
+.services .service-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.services .service:hover .service-media img{transform:scale(1.045)}
+.services .service-number{position:absolute;top:13px;left:13px;z-index:2;display:grid;place-items:center;width:39px;height:39px;border-radius:10px;background:#ff8b2c;color:#07182f;font:800 15px Manrope,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.services .service-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:17px 17px 18px}
+.services .service h3{margin:0 0 9px;min-height:0;color:#102b50;font:800 17px/1.35 Manrope,sans-serif;text-shadow:none}
+.services .service p{margin:0 0 16px;min-height:0;color:#617086;font-size:12px;line-height:1.7}
+.services .service>a{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:auto;padding:10px 14px;border-radius:7px;background:#ff8b2c;color:#07182f;font-size:12px;font-weight:800;text-decoration:none;text-shadow:none}
+.services .service>a b{margin:0;color:#07182f}
+@media(max-width:900px){.services .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.services .service-grid{grid-template-columns:1fr 1fr;gap:12px}.services .service-content{padding:13px 12px 14px}.services .service h3{font-size:14px}.services .service p{font-size:11px;line-height:1.6}.services .service>a{font-size:11px;padding:9px 11px}.services .service-number{top:9px;left:9px;width:32px;height:32px;font-size:13px}}
+@media(max-width:360px){.services .service-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.services .service,.services .service-media img{transition:none}}
