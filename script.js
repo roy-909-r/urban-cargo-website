@@ -22,3 +22,19 @@ document.getElementById("quoteForm").addEventListener("submit", e => {
   ].join("\\n");
   window.open(`https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 });
+
+// Reveal service cards smoothly as they enter the viewport.
+const serviceCards = document.querySelectorAll('.services .service');
+if ('IntersectionObserver' in window) {
+  const serviceObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  serviceCards.forEach(card => serviceObserver.observe(card));
+} else {
+  serviceCards.forEach(card => card.classList.add('is-visible'));
+}
