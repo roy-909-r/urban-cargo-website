@@ -130,3 +130,35 @@
 @media(max-width:560px){.services .service-grid{grid-template-columns:1fr 1fr;gap:12px}.services .service-content{padding:13px 12px 14px}.services .service h3{font-size:14px}.services .service p{font-size:11px;line-height:1.6}.services .service>a{font-size:11px;padding:9px 11px}.services .service-number{top:9px;left:9px;width:32px;height:32px;font-size:13px}}
 @media(max-width:360px){.services .service-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.services .service,.services .service-media img{transition:none}}
+
+
+/* High-contrast, clearly visible Services enquiry buttons */
+.services .service-content > a,
+.services .service > a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin-top: auto !important;
+  padding: 11px 16px !important;
+  min-height: 42px !important;
+  border: 2px solid #ff8b2c !important;
+  border-radius: 7px !important;
+  background: #ff8b2c !important;
+  color: #07182f !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: relative !important;
+  z-index: 5 !important;
+}
+.services .service-content > a b,
+.services .service > a b { color: #07182f !important; }
+.services .service-content > a:hover,
+.services .service > a:hover { background: #ff9d4d !important; border-color: #ff9d4d !important; color: #07182f !important; }
+@media(max-width:560px){
+ .services .service-content > a, .services .service > a {font-size:11px !important;padding:9px 10px !important;min-height:38px !important;}
+}
