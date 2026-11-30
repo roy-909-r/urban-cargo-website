@@ -101,3 +101,12 @@
 @media(max-width:650px){.services .service{min-height:190px}}
 @media(max-width:380px){.services .service{min-height:205px}}
 @media(prefers-reduced-motion:reduce){.services .service,.services .service-media img{transition:none}.services .service{opacity:1;transform:none}}
+
+
+/* Wide promotional visual in the Services section */
+.service-promo-banner{margin:0 0 22px;overflow:hidden;border-radius:16px;background:#07182f;box-shadow:0 12px 30px rgba(7,24,47,.12);opacity:0;transform:translateY(16px);animation:serviceBannerIn .8s ease .12s forwards}
+.service-promo-banner img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;object-position:center;transition:transform .7s ease}
+.service-promo-banner:hover img{transform:scale(1.025)}
+@keyframes serviceBannerIn{to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.service-promo-banner{border-radius:11px;margin-bottom:17px}.service-promo-banner img{aspect-ratio:4/3;object-fit:cover}}
+@media(prefers-reduced-motion:reduce){.service-promo-banner{opacity:1;transform:none;animation:none}.service-promo-banner img{transition:none}}
